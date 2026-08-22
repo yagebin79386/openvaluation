@@ -53,4 +53,9 @@ jobs:
           name: dist
           path: dist/
 
+      # Tolerate a version already on the index, so a re-run — or a GitHub
+      # release created after a manual dispatch — is a no-op rather than a
+      # confusing failure.
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
