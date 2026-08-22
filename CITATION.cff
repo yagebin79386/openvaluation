@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: "openvaluation: startup valuation methods as auditable code"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Tan
+    given-names: Ruiqi
+repository-code: "https://github.com/yagebin79386/openvaluation"
+abstract: >-
+  A dependency-free Python library implementing early-stage and market-multiple
+  startup valuation methods — Berkus, Scorecard, Risk Factor Summation, the
+  Venture Capital Method, First Chicago, and EV multiples — from their published
+  descriptions. Every result reports the arithmetic that produced it, the
+  assumptions it rested on, its limitations, and citations for the method and
+  any market data used. A readiness layer reports which methods the available
+  data supports and which field would unlock the most.
+keywords:
+  - startup-valuation
+  - berkus-method
+  - scorecard-valuation
+  - venture-capital-method
+  - pre-revenue-valuation
+  - financial-modeling
+license: MIT
+version: 0.1.0
+date-released: "2026-08-20"
+references:
+  - type: article
+    title: "Scorecard Valuation Methodology (rev. 2019)"
+    authors:
+      - family-names: Payne
+        given-names: Bill
+    institution:
+      name: Angel Capital Association
+  - type: generic
+    title: "The Berkus Method: Valuing an Early Stage Investment"
+    authors:
+      - family-names: Berkus
+        given-names: Dave
+  - type: report
+    title: "A Method for Valuing High-Risk, Long-Term Investments: The Venture Capital Method"
+    authors:
+      - family-names: Sahlman
+        given-names: William A.
+    institution:
+      name: Harvard Business School
+    number: "9-288-006"

@@ -1,0 +1,77 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # The core package has no runtime dependencies, so this installs the
+      # package under test and pytest, nothing else. The MCP tests skip
+      # themselves here and run in the job below.
+      - run: pip install -e ".[dev]"
+
+      - run: pytest
+
+  test-with-mcp:
+    name: With the MCP extra
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -e ".[dev,mcp]"
+
+      - run: pytest
+
+  build:
+    name: Build and install the wheel
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install build
+      - run: python -m build
+
+      # Install the built wheel somewhere clean and import it, so a packaging
+      # mistake that the editable install hides cannot reach a release.
+      - name: Import the wheel in a fresh environment
+        run: |
+          python -m venv /tmp/fresh
+          /tmp/fresh/bin/pip install dist/*.whl
+          /tmp/fresh/bin/python -c "
+          import openvaluation
+          from openvaluation.tools import check_readiness
+          assert check_readiness({'company': {'sector': 'saas'}})['ready']
+          print('wheel imports and runs:', openvaluation.__version__)
+          "
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

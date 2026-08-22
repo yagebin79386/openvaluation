@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openvaluation"
+version = "0.1.0"
+description = "Startup valuation methods as auditable code: Berkus, Scorecard, Risk Factor Summation, VC Method, First Chicago and market multiples."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Ruiqi Tan" }]
+keywords = [
+    "valuation",
+    "startup",
+    "berkus",
+    "scorecard",
+    "venture-capital",
+    "pre-revenue",
+    "finance",
+    "fundraising",
+    "angel-investing",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+openvaluation = "openvaluation.cli:main"
+openvaluation-mcp = "openvaluation.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/yagebin79386/openvaluation"
+Documentation = "https://github.com/yagebin79386/openvaluation/blob/main/docs/README.md"
+Source = "https://github.com/yagebin79386/openvaluation"
+Issues = "https://github.com/yagebin79386/openvaluation/issues"
+Changelog = "https://github.com/yagebin79386/openvaluation/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openvaluation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
