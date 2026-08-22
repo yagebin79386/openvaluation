@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 
 import pytest
@@ -188,7 +189,11 @@ class TestExplainValuation:
         assert json_roundtrip(explain_valuation(COMPANY, "berkus"))["steps"]
 
 
-mcp = pytest.importorskip("mcp", reason="MCP server needs the 'mcp' extra")
+# Scoped to the class below, not the module. As a module-level
+# importorskip this silently skipped every tool-layer test too — 37 of them,
+# on the four CI versions that install without the extra — which defeats the
+# point of keeping those tests free of any MCP dependency.
+MCP_INSTALLED = importlib.util.find_spec("mcp") is not None
 
 
 @pytest.fixture(scope="module")
@@ -203,6 +208,7 @@ def unwrapped(text: str) -> str:
     return " ".join(text.split()).lower()
 
 
+@pytest.mark.skipif(not MCP_INSTALLED, reason="the MCP server needs the 'mcp' extra")
 class TestMcpServer:
     def test_identifies_itself(self, server):
         from openvaluation import __version__
