@@ -263,6 +263,7 @@ Python 3.9+ (developed and tested on 3.11). No runtime dependencies.
 
 ## Where this came from
 
+I'm [Ruiqi Tan](https://siliconawakening.tech/ruiqi-tan); at [Silicon Awakening](https://siliconawakening.tech)
 I built the valuation engine behind [Wakeworth](https://wakeworth.app), which values startups from
 uploaded documents. The methods themselves are public knowledge and belong in public code; what
 stays proprietary there is the document extraction and reporting around them. This package is the
