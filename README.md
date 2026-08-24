@@ -53,6 +53,8 @@ This package draws the line between those two jobs. The model reads the document
 fields. The engine does the arithmetic, deterministically, and reports exactly how it got there.
 Same input, same output, every time — with no model in the loop to drift.
 
+> **Pitch deck in, defensible valuation range out — deterministically, from any AI agent.**
+
 ```python
 result = Engine().run(company, "berkus")
 print(result.explain())

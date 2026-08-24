@@ -99,3 +99,31 @@ def test_every_method_has_a_page():
     undocumented = set(method_ids()) - documented - multiples
     assert not undocumented, f"no docs page for: {sorted(undocumented)}"
     assert "market_multiples" in pages, "the multiple methods share one page"
+
+def test_the_version_agrees_across_every_file_that_states_it():
+    """Three files carry the version by hand; drift between them is silent.
+
+    pyproject feeds the wheel, __init__ feeds the MCP server's advertised
+    version, and CITATION.cff feeds anyone citing the software. A release where
+    they disagree publishes one number and claims another.
+    """
+    import re
+
+    from openvaluation import __version__
+
+    pyproject = (DOCS / "pyproject.toml").read_text(encoding="utf-8")
+    citation = (DOCS / "CITATION.cff").read_text(encoding="utf-8")
+
+    in_pyproject = re.search(r'^version = "([^"]+)"', pyproject, re.M).group(1)
+    in_citation = re.search(r"^version: (\S+)", citation, re.M).group(1)
+
+    assert in_pyproject == __version__, f"pyproject says {in_pyproject}, package says {__version__}"
+    assert in_citation == __version__, f"CITATION.cff says {in_citation}, package says {__version__}"
+
+
+def test_the_changelog_documents_the_current_version():
+    changelog = (DOCS / "CHANGELOG.md").read_text(encoding="utf-8")
+
+    from openvaluation import __version__
+
+    assert f"[{__version__}]" in changelog, f"CHANGELOG has no entry for {__version__}"

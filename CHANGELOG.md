@@ -3,6 +3,24 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] — 2026-08-22
+
+Documentation and metadata only. No change to any calculation.
+
+### Changed
+
+- `Homepage` now points at the project page on siliconawakening.tech, which carries the
+  maturity, limitations and evidence links, rather than straight at the repository.
+- The README states the positioning line verbatim — "Pitch deck in, defensible valuation range
+  out — deterministically, from any AI agent" — so it reads the same here as everywhere else the
+  project is described.
+
+### Added
+
+- A test asserting the version agrees across `pyproject.toml`, `__init__.py` and `CITATION.cff`,
+  and that the changelog has an entry for it. Three hand-maintained copies drift silently, and a
+  release that publishes one number while claiming another is hard to notice afterwards.
+
 ## [0.1.0] — 2026-08-20
 
 First release.
@@ -55,4 +73,5 @@ First release.
 - These methods produce negotiating anchors and sanity checks, not investment advice and not
   409A valuations.
 
+[0.1.1]: https://github.com/yagebin79386/openvaluation/releases/tag/v0.1.1
 [0.1.0]: https://github.com/yagebin79386/openvaluation/releases/tag/v0.1.0

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "openvaluation"
-version = "0.1.0"
+version = "0.1.1"
 description = "Startup valuation methods as auditable code: Berkus, Scorecard, Risk Factor Summation, VC Method, First Chicago and market multiples."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -46,7 +46,7 @@ openvaluation = "openvaluation.cli:main"
 openvaluation-mcp = "openvaluation.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/yagebin79386/openvaluation"
+Homepage = "https://siliconawakening.tech/projects/openvaluation"
 Documentation = "https://github.com/yagebin79386/openvaluation/blob/main/docs/README.md"
 Source = "https://github.com/yagebin79386/openvaluation"
 Issues = "https://github.com/yagebin79386/openvaluation/issues"
