@@ -3,6 +3,19 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] — 2026-12-08
+
+Listing and metadata only. No change to any calculation.
+
+### Added
+
+- `server.json` and the `mcp-name` marker on the README's first line, so the MCP server can be
+  listed in the official MCP Registry as `tech.siliconawakening/openvaluation`. The registry
+  checks the marker against this package's PyPI description, which is why it needs a release.
+- `glama.json`, naming the maintainer for the Glama directory.
+- A `uvx` configuration for running the MCP server with nothing installed.
+- The version test now also covers both version fields in `server.json`.
+
 ## [0.1.1] — 2026-08-22
 
 Documentation and metadata only. No change to any calculation.
@@ -73,5 +86,6 @@ First release.
 - These methods produce negotiating anchors and sanity checks, not investment advice and not
   409A valuations.
 
+[0.1.2]: https://github.com/yagebin79386/openvaluation/releases/tag/v0.1.2
 [0.1.1]: https://github.com/yagebin79386/openvaluation/releases/tag/v0.1.1
 [0.1.0]: https://github.com/yagebin79386/openvaluation/releases/tag/v0.1.0

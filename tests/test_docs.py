@@ -120,6 +120,23 @@ def test_the_version_agrees_across_every_file_that_states_it():
     assert in_pyproject == __version__, f"pyproject says {in_pyproject}, package says {__version__}"
     assert in_citation == __version__, f"CITATION.cff says {in_citation}, package says {__version__}"
 
+    # server.json feeds the official MCP Registry, which refuses a version PyPI does not have.
+    import json
+
+    server = json.loads((DOCS / "server.json").read_text(encoding="utf-8"))
+    assert server["version"] == __version__, f"server.json says {server['version']}, package says {__version__}"
+    for pkg in server["packages"]:
+        assert pkg["version"] == __version__, f"server.json package says {pkg['version']}, package says {__version__}"
+
+
+def test_the_readme_claims_the_registry_name_that_server_json_publishes():
+    """The registry proves ownership by finding `mcp-name: <name>` in the PyPI description."""
+    import json
+
+    server = json.loads((DOCS / "server.json").read_text(encoding="utf-8"))
+    first_line = (DOCS / "README.md").read_text(encoding="utf-8").splitlines()[0]
+    assert first_line == f"<!-- mcp-name: {server['name']} -->"
+
 
 def test_the_changelog_documents_the_current_version():
     changelog = (DOCS / "CHANGELOG.md").read_text(encoding="utf-8")

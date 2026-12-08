@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "openvaluation"
-version = "0.1.1"
+version = "0.1.2"
 description = "Startup valuation methods as auditable code: Berkus, Scorecard, Risk Factor Summation, VC Method, First Chicago and market multiples."
 readme = "README.md"
 requires-python = ">=3.9"
