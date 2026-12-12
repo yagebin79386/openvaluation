@@ -51,7 +51,7 @@ from .readiness import MethodReadiness, Readiness, assess
 from .tools import check_readiness, explain_valuation, list_methods, value_company
 from .types import CalcContext, MissingInput, Step, Valuation, ValuationError
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "Engine",

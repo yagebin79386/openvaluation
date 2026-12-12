@@ -22,8 +22,8 @@ keywords:
   - pre-revenue-valuation
   - financial-modeling
 license: MIT
-version: 0.1.1
-date-released: "2026-08-22"
+version: 0.1.2
+date-released: "2026-12-08"
 references:
   - type: article
     title: "Scorecard Valuation Methodology (rev. 2019)"

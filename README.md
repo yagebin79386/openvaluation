@@ -1,7 +1,12 @@
+<!-- mcp-name: tech.siliconawakening/openvaluation -->
 # openvaluation
 
 **Startup valuation methods as auditable code.** Berkus, Scorecard, Risk Factor Summation, the VC
 Method, First Chicago and market multiples — implemented, tested, and able to show their working.
+
+openvaluation is an open-source startup valuation library and MCP server for pre-revenue and
+early-stage companies: give it what you know about a company and it returns a valuation range,
+every method's derivation, and the inputs that would tighten it.
 
 Free and open source, MIT licensed. Pure Python, **no dependencies**, no API keys, no network calls.
 
@@ -189,6 +194,16 @@ pip install "openvaluation[mcp]"
 ```json
 {"mcpServers": {"openvaluation": {"command": "openvaluation-mcp"}}}
 ```
+
+Or, with nothing installed, let [uv](https://docs.astral.sh/uv/) fetch it on demand:
+
+```json
+{"mcpServers": {"openvaluation": {"command": "uvx", "args": ["--from", "openvaluation[mcp]", "openvaluation-mcp"]}}}
+```
+
+It is listed in the official MCP Registry as `tech.siliconawakening/openvaluation`, and on Glama:
+
+[![openvaluation MCP server](https://glama.ai/mcp/servers/yagebin79386/openvaluation/badges/score.svg)](https://glama.ai/mcp/servers/yagebin79386/openvaluation)
 
 | Tool | What it does |
 |---|---|
